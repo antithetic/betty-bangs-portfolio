@@ -33,5 +33,7 @@ venv/
 server/dist
 public/dist
 
+pnpm-lock.yaml
+
 
 

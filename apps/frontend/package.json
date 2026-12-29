@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@repo/sanity": "workspace:*",
     "astro": "^7.5.4"
   }
 }
