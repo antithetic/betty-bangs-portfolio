@@ -1,14 +1,13 @@
 {
   "name": "betty-bangs-portfolio",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Betty Bangs Portfolio",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "format": "prettier --write ."
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -17,5 +16,9 @@
     }
   },
   "packageManager": "pnpm@12.31.0",
-  "type": "module"
+  "devDependencies": {
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.17"
+  }
 }
