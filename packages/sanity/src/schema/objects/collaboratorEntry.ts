@@ -54,10 +54,25 @@ export const collaboratorEntry = defineType({
       contribution: 'contribution',
     },
 
+    // prepare({title, media, roles, contribution}) {
+    //   return {
+    //     title: title || 'Unnamed collaborator',
+    //     subtitle: Array.isArray(roles) ? roles.join(', ') : undefined,
+    //     media: media || UserIcon,
+    //     description: contribution,
+    //   }
+    // },
     prepare({title, media, roles, contribution}) {
+      const roleTitles = (Array.isArray(roles) ? roles : [])
+        .map(
+          (role: string) =>
+            ROLE_OPTIONS.find((option) => option.value === role)?.title || role,
+        )
+        .filter(Boolean)
+
       return {
         title: title || 'Unnamed collaborator',
-        subtitle: Array.isArray(roles) ? roles.join(', ') : undefined,
+        subtitle: roleTitles.join(', ') || undefined,
         media: media || UserIcon,
         description: contribution,
       }
