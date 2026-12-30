@@ -47,6 +47,13 @@ export const affiliation = defineType({
     }),
 
     defineField({
+      name: 'description',
+      title: 'Description',
+      type: 'text',
+      rows: 3,
+      description: 'Brief description of the organization or entity.',
+    }),
+    defineField({
       name: 'website',
       title: 'Website',
       type: 'url',
@@ -54,11 +61,10 @@ export const affiliation = defineType({
     }),
 
     defineField({
-      name: 'description',
-      title: 'Description',
-      type: 'text',
-      rows: 3,
-      description: 'Brief description of the organization or entity.',
+      name: 'location',
+      title: 'Location',
+      description: 'The city, state, province, or region, if any.',
+      type: 'string',
     }),
 
     defineField({
@@ -75,11 +81,21 @@ export const affiliation = defineType({
   preview: {
     select: {
       title: 'name',
+      entityType: 'entityType',
+      location: 'location',
       media: 'image',
     },
-    prepare({title, media}) {
+    prepare({title, entityType, location, media}) {
+      // show the label (e.g. "Gallery") instead of the stored value ("gallery")
+      const entityTitle =
+        AFFILIATION_ENTITY_TYPES.find((option) => option.value === entityType)
+          ?.title || entityType
+
+      const subtitle = [entityTitle, location].filter(Boolean).join(' · ')
+
       return {
-        title: title || 'Unnamed collaborator',
+        title: title || 'Unnamed affiliation',
+        subtitle: subtitle || undefined,
         media: media || SchemaIcon,
       }
     },
