@@ -48,7 +48,7 @@ export const collaboratorsField = ({
     hidden: ({document}) => document?.collaborationType !== visibleWhen,
     of: [
       defineArrayMember({
-        type: 'projectCollaborator',
+        type: 'contentCollaborator',
       }),
     ],
   })

@@ -1,6 +1,6 @@
 import {defineType, defineField} from 'sanity'
 import {UserIcon} from '@sanity/icons/User'
-import {roleField} from '../common/roleField'
+import {rolesField} from '../common/rolesField'
 
 export const collaborator = defineType({
   name: 'collaborator',
@@ -72,7 +72,7 @@ export const collaborator = defineType({
       description: 'A short biography or description of this collaborator.',
     }),
 
-    roleField({
+    rolesField({
       title: 'General Roles',
       description:
         'Select general creative, organizational, curatorial, or leadership roles.',
@@ -92,8 +92,13 @@ export const collaborator = defineType({
   preview: {
     select: {
       title: 'name',
-      subtitle: 'type',
       media: 'image',
+    },
+    prepare({title, media}) {
+      return {
+        title: title || 'Unnamed collaborator',
+        media: media || UserIcon,
+      }
     },
   },
 })

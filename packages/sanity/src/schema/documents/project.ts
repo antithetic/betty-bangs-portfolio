@@ -6,7 +6,7 @@ import {collaboratorsField} from '../common/collaboratosrField'
 import {collaborationTypeField} from '../common/collaborationTypeField'
 import {dateFields} from '../common/dateFields'
 import {tagReferenceField} from '../common/tagReferenceField'
-import {roleField} from '../common/roleField'
+import {rolesField} from '../common/rolesField'
 import {statusField} from '../common/statusField'
 import {visibilityField} from '../common/visibilityField'
 
@@ -102,12 +102,18 @@ export const project = defineType({
         'When enabled, this project appears on the public-facing portfolio website. Public projects must also be published in Sanity.',
     }),
 
-    roleField(),
+    rolesField({
+      title: "Betty's Roles",
+      description:
+        'Select your creative, organizational, curatorial, or leadership roles in this project.',
+    }),
 
     collaborationTypeField({
       title: 'Project Collaboration',
     }),
 
-    collaboratorsField(),
+    collaboratorsField({
+      title: 'Project collaborators',
+    }),
   ],
 })

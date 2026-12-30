@@ -27,10 +27,10 @@ interface RoleFieldOptions {
  * @param options - Optional field configuration.
  * @returns A reusable Sanity role field.
  */
-export const roleField = ({
+export const rolesField = ({
   name = 'roles',
-  title = "Betty's Role",
-  description = "Select Betty's creative, organizational, curatorial, or leadership roles in this project.",
+  title = "Collaborator's Role",
+  description = 'Select creative, organizational, curatorial, or leadership roles.',
 }: RoleFieldOptions = {}) =>
   defineField({
     name,

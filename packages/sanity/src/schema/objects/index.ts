@@ -1,2 +1,2 @@
-import {projectCollaborator} from './projectCollaborator'
-export const objectsSchema = [projectCollaborator]
+import {contentCollaborator} from './contentCollaborator'
+export const objectsSchema = [contentCollaborator]
