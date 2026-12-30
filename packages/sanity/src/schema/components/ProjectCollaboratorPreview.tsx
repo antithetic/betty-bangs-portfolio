@@ -13,9 +13,9 @@ import type {PreviewProps} from 'sanity'
  * has been provided.
  */
 export function ProjectCollaboratorPreview(props: PreviewProps) {
-  const previewProps = {
+  const previewProps: PreviewProps = {
     ...props,
-    media: props.media || UserIcon,
+    media: props.media || <UserIcon />,
   }
 
   return (
