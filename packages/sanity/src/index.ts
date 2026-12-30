@@ -4,6 +4,7 @@ import {structureTool} from 'sanity/structure'
 import {media} from 'sanity-plugin-media'
 
 import {schemaTypes} from './schema'
+import {SINGLETON_TYPES} from './schema/common/definitions'
 import {structure} from './structure'
 
 export const sanityConfig = defineConfig({
@@ -20,9 +21,9 @@ export const sanityConfig = defineConfig({
   },
 
   document: {
-    /** Prevents the profile from being duplicated, deleted or unpublished. */
+    /** Prevents singletons from being duplicated, deleted or unpublished. */
     actions: (actions, {schemaType}) =>
-      schemaType === 'profile'
+      SINGLETON_TYPES.includes(schemaType)
         ? actions.filter(
             ({action}) =>
               action &&
@@ -30,8 +31,8 @@ export const sanityConfig = defineConfig({
           )
         : actions,
 
-    /** Removes the profile from the "create new" menus. */
+    /** Removes singletons from the "create new" menus. */
     newDocumentOptions: (options) =>
-      options.filter((option) => option.templateId !== 'profile'),
+      options.filter((option) => !SINGLETON_TYPES.includes(option.templateId)),
   },
 })

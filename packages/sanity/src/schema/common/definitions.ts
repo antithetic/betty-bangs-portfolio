@@ -134,3 +134,13 @@ export const PROFILE_FIELD_GROUPS = [
   {name: 'about', title: 'About'},
   {name: 'contact', title: 'Contact'},
 ]
+/** Document types that may only have one document. */
+export const SINGLETON_TYPES = ['profile', 'siteSettings']
+
+/**
+ * Field groups used to organize the Site Settings document in Sanity Studio.
+ */
+export const SITE_SETTINGS_FIELD_GROUPS = [
+  {name: 'general', title: 'General', default: true},
+  {name: 'sharing', title: 'Search & Sharing'},
+]

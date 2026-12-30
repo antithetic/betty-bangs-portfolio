@@ -1,3 +1,4 @@
+import {CogIcon} from '@sanity/icons/Cog'
 import {TagsIcon} from '@sanity/icons/Tags'
 import {UserIcon} from '@sanity/icons/User'
 import {UsersIcon} from '@sanity/icons/Users'
@@ -12,7 +13,6 @@ export const structure: StructureResolver = (S) =>
   S.list()
     .title('Content')
     .items([
-      // Singleton: opens the form directly
       S.listItem()
         .id('profile')
         .title('Artist Profile')
@@ -21,13 +21,11 @@ export const structure: StructureResolver = (S) =>
 
       S.divider(),
 
-      // The portfolio work
       S.documentTypeListItem('project').title('Projects'),
       S.documentTypeListItem('collection').title('Collections'),
 
       S.divider(),
 
-      // Records that projects refer to
       S.listItem()
         .id('peopleAndPlaces')
         .title('People & Places')
@@ -53,5 +51,15 @@ export const structure: StructureResolver = (S) =>
               S.documentTypeListItem('category').title('Categories'),
               S.documentTypeListItem('tag').title('Tags'),
             ]),
+        ),
+
+      S.divider(),
+
+      S.listItem()
+        .id('siteSettings')
+        .title('Site Settings')
+        .icon(CogIcon)
+        .child(
+          S.document().schemaType('siteSettings').documentId('siteSettings'),
         ),
     ])
