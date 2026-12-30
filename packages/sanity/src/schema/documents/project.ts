@@ -1,6 +1,9 @@
 import {defineField, defineType, defineArrayMember} from 'sanity'
 import {ClipboardImageIcon} from '@sanity/icons/ClipboardImage'
+
+import {categoryReferenceField} from '../common/categoryReferenceField'
 import {dateFields} from '../common/dateFields'
+import {tagReferenceField} from '../common/tagReferenceField'
 
 export const project = defineType({
   name: 'project',
@@ -63,42 +66,16 @@ export const project = defineType({
         'Enter the city, state or region, and country where the project took place. For example: San Diego, California, USA.',
     }),
 
-    defineField({
-      name: 'categories',
+    categoryReferenceField({
       title: 'Project Types',
-      type: 'array',
-      of: [
-        defineArrayMember({
-          type: 'reference',
-          to: [{type: 'category'}],
-          options: {
-            filter: () => ({
-              filter: 'isActive == true',
-            }),
-          },
-        }),
-      ],
       description:
-        'Select one or more categories that describe the type of work, activity, or presentation represented by this project. Only active categories are available. Use the shared Category list to keep classifications consistent across the website.',
+        'Select one or more categories that describe the type of work, activity, or presentation represented by this project. Use the shared Category list to keep classifications consistent across the website.',
     }),
 
-    defineField({
-      name: 'tags',
-      title: 'Tags',
-      type: 'array',
-      of: [
-        defineArrayMember({
-          type: 'reference',
-          to: [{type: 'tag'}],
-          options: {
-            filter: () => ({
-              filter: 'isActive == true',
-            }),
-          },
-        }),
-      ],
+    tagReferenceField({
+      title: 'Project Tags',
       description:
-        'Select one or more tags that describe the project’s themes, subjects, communities, or ideas. Only active tags are available. Use existing tags whenever possible and avoid selecting tags that are not meaningfully relevant.',
+        'Select tags that describe this project, its themes, subject matter, and cultural relevance. Use existing tags whenever possible and avoid selecting tags that are not meaningfully relevant.',
     }),
   ],
 })
