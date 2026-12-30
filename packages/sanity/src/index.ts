@@ -7,6 +7,8 @@ import {schemaTypes} from './schema'
 import {SINGLETON_TYPES} from './schema/common/definitions'
 import {structure} from './structure'
 
+const isDev = process.env.NODE_ENV !== 'production'
+
 export const sanityConfig = defineConfig({
   name: 'default',
   title: 'Betty Bangs',
@@ -14,7 +16,10 @@ export const sanityConfig = defineConfig({
   projectId: '4x762fub',
   dataset: 'production',
 
-  plugins: [structureTool({structure}), media(), visionTool()],
+  // plugins: [structureTool({structure}), media(), visionTool()],
+  plugins: isDev
+    ? [structureTool({structure}), visionTool(), media()]
+    : [structureTool({structure}), media()],
 
   schema: {
     types: schemaTypes,
