@@ -29,6 +29,8 @@ interface TagReferenceFieldOptions {
    * @default General guidance for selecting centralized tags.
    */
   description?: string
+
+  group?: string
 }
 
 /**
@@ -68,12 +70,14 @@ export const tagReferenceField = ({
   name = 'tags',
   title = 'Tags',
   description = 'Select one or more tags that describe this content. Choose from the centralized Tag library to maintain consistency across the website.',
+  group,
 }: TagReferenceFieldOptions = {}) =>
   defineField({
     name,
     title,
     type: 'array',
     description,
+    group,
     of: [
       defineArrayMember({
         type: 'reference',

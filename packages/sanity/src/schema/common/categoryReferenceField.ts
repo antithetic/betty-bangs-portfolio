@@ -29,6 +29,8 @@ interface CategoryReferenceFieldOptions {
    * @default General guidance for selecting centralized categories.
    */
   description?: string
+
+  group?: string
 }
 
 /**
@@ -69,11 +71,13 @@ export const categoryReferenceField = ({
   name = 'categories',
   title = 'Categories',
   description = 'Select one or more categories that classify this content. Choose from the centralized Category list to maintain consistency across the website.',
+  group,
 }: CategoryReferenceFieldOptions = {}) =>
   defineField({
     name,
     title,
     type: 'array',
+    group,
     description,
     of: [
       defineArrayMember({
