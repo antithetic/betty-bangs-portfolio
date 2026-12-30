@@ -125,3 +125,12 @@ export const COLLECTION_FIELD_GROUPS = [
   {name: 'media', title: 'Media'},
   {name: 'publishing', title: 'Publishing'},
 ]
+
+/**
+ * Field groups used to organize the Artist Profile document in Sanity Studio.
+ */
+export const PROFILE_FIELD_GROUPS = [
+  {name: 'basics', title: 'Basics', default: true},
+  {name: 'about', title: 'About'},
+  {name: 'contact', title: 'Contact'},
+]
