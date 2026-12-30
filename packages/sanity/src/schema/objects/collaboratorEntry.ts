@@ -1,15 +1,15 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
 import {UserIcon} from '@sanity/icons/User'
 import {ROLE_OPTIONS} from '../common/definitions'
-import {CollaboratorPreview} from '../components/CollaboratorPreview'
+import {CollaboratorEntryPreview} from '../components/CollaboratorEntryPreview'
 
-export const contentCollaborator = defineType({
+export const collaboratorEntry = defineType({
   name: 'contentCollaborator',
   title: 'Content Collaborator',
   type: 'object',
 
   components: {
-    preview: CollaboratorPreview,
+    preview: CollaboratorEntryPreview,
   },
 
   fields: [
