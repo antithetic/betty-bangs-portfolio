@@ -132,15 +132,26 @@ export const socialLinksField = ({
             type: 'url',
             description: 'Enter the full URL to the social media profile.',
             hidden: ({parent}) => parent?.platform === 'other',
-            validation: (Rule) =>
-              Rule.custom((value, context) => {
-                const parent = context.parent as {platform?: string} | undefined
+            // validation: (Rule) =>
+            //   Rule.custom((value, context) => {
+            //     const parent = context.parent as {platform?: string} | undefined
 
-                if (parent?.platform === 'other') return true
-                if (!value) return 'A profile URL is required.'
+            //     if (parent?.platform === 'other') return true
+            //     if (!value) return 'A profile URL is required.'
 
-                return validateSocialUrl(value, parent?.platform)
-              }),
+            //     return validateSocialUrl(value, parent?.platform)
+            //   }),
+            validation: (Rule, fieldContext) =>
+              fieldContext?.hidden
+                ? Rule.skip()
+                : Rule.custom((value, context) => {
+                    const parent = context.parent as
+                      {platform?: string} | undefined
+
+                    if (!value) return 'A profile URL is required.'
+
+                    return validateSocialUrl(value, parent?.platform)
+                  }),
           }),
           defineField({
             name: 'name',
@@ -165,16 +176,29 @@ export const socialLinksField = ({
             type: 'url',
             description: 'Enter the full website URL.',
             hidden: ({parent}) => parent?.platform !== 'other',
-            validation: (Rule) =>
-              Rule.custom((value, context) => {
-                const parent = context.parent as {platform?: string} | undefined
+            // validation: (Rule) =>
+            //   Rule.custom((value, context) => {
+            //     const parent = context.parent as {platform?: string} | undefined
 
-                if (parent?.platform === 'other' && !value) {
-                  return 'A website link is required.'
-                }
+            //     if (parent?.platform === 'other' && !value) {
+            //       return 'A website link is required.'
+            //     }
 
-                return true
-              }),
+            //     return true
+            //   }),
+            validation: (Rule, fieldContext) =>
+              fieldContext?.hidden
+                ? Rule.skip()
+                : Rule.custom((value, context) => {
+                    const parent = context.parent as
+                      {platform?: string} | undefined
+
+                    if (parent?.platform === 'other' && !value) {
+                      return 'A website link is required.'
+                    }
+
+                    return true
+                  }),
           }),
         ],
         preview: {
