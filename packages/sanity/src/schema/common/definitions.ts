@@ -100,8 +100,27 @@ export const STATUS_OPTIONS = [
  * Field groups used to organize the Venue document in Sanity Studio.
  */
 export const VENUE_FIELD_GROUPS = [
-  {name: 'details', title: 'Venue Details'},
+  {name: 'details', title: 'Venue Details', default: true},
   {name: 'location', title: 'Location & Address'},
   {name: 'editorial', title: 'About the Venue'},
+  {name: 'media', title: 'Media'},
+]
+
+/**
+ * Field groups used to organize the collection document in Sanity Studio.
+ */
+export const COLLECTION_TYPES = [
+  {title: 'Medium / Discipline', value: 'medium'},
+  {title: 'Context / Purpose', value: 'context'},
+  {title: 'Era', value: 'era'},
+  {title: 'Series / Theme', value: 'series'},
+] as const
+
+/**
+ * Field groups used to organize the Collection document in Sanity Studio.
+ */
+export const COLLECTION_FIELD_GROUPS = [
+  {name: 'details', title: 'Collection Details', default: true},
+  {name: 'projects', title: 'Projects'},
   {name: 'media', title: 'Media'},
 ]
