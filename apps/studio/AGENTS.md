@@ -1,6 +1,10 @@
 # AGENTS.md
 
-Guidance for AI coding agents working in this repository.
+Guidance for AI coding agents working in this Studio app. Repo-wide rules are in the root `AGENTS.md`.
+
+## Monorepo override
+
+Model schema in `packages/sanity/src/schema` (`@repo/sanity`), not in `schemaTypes/`. `schemaTypes/index.ts` is an empty starter file. The “Schema” step below is the Sanity starter default; follow the root `AGENTS.md` for where types live.
 
 ## Unclaimed projects (created with `sanity new`)
 
