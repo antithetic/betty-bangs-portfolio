@@ -56,6 +56,11 @@ export const collaborator = defineType({
       description:
         'Organization, collective, or group this collaborator is associated with.',
     }),
+    rolesField({
+      title: 'General Roles',
+      description:
+        'Select general creative, organizational, curatorial, or leadership roles.',
+    }),
 
     defineField({
       name: 'website',
@@ -70,12 +75,6 @@ export const collaborator = defineType({
       type: 'text',
       rows: 4,
       description: 'A short biography or description of this collaborator.',
-    }),
-
-    rolesField({
-      title: 'General Roles',
-      description:
-        'Select general creative, organizational, curatorial, or leadership roles.',
     }),
 
     defineField({

@@ -1,6 +1,7 @@
 import {defineField, defineType} from 'sanity'
 import {ClipboardImageIcon} from '@sanity/icons/ClipboardImage'
 
+import {affiliationsField} from '../common/affiliationsField'
 import {categoryReferenceField} from '../common/categoryReferenceField'
 import {collaboratorsField} from '../common/collaboratosrField'
 import {collaborationTypeField} from '../common/collaborationTypeField'
@@ -9,6 +10,7 @@ import {tagReferenceField} from '../common/tagReferenceField'
 import {rolesField} from '../common/rolesField'
 import {statusField} from '../common/statusField'
 import {visibilityField} from '../common/visibilityField'
+import {contentField} from '../common/contentField'
 
 export const project = defineType({
   name: 'project',
@@ -115,5 +117,13 @@ export const project = defineType({
     collaboratorsField({
       title: 'Project collaborators',
     }),
+
+    contentField({
+      title: 'Project Story',
+      description:
+        'Describe the concept, creative process, and significance of this project.',
+    }),
+
+    affiliationsField(),
   ],
 })

@@ -32,3 +32,38 @@ export const ROLE_OPTIONS = [
  * Type representing an available role value.
  */
 export type RoleValue = (typeof ROLE_OPTIONS)[number]['value']
+
+/**
+ * Types of entities that can be associated with a project.
+ */
+export const AFFILIATION_ENTITY_TYPES = [
+  {title: 'Organization', value: 'organization'},
+  {title: 'Nonprofit', value: 'nonprofit'},
+  {title: 'Business', value: 'business'},
+  {title: 'Gallery', value: 'gallery'},
+  {title: 'Venue', value: 'venue'},
+  {title: 'Institution', value: 'institution'},
+  {title: 'Community', value: 'community'},
+  {title: 'Collective', value: 'collective'},
+  {title: 'Individual', value: 'individual'},
+  {title: 'Government', value: 'government'},
+  {title: 'Other', value: 'other'},
+] as const
+
+/**
+ * Ways an entity can participate in or support a project.
+ */
+export const AFFILIATION_INVOLVEMENT_OPTIONS = [
+  {title: 'Sponsor', value: 'sponsor'},
+  {title: 'Funder / Grant Provider', value: 'funder'},
+  {title: 'Commissioner', value: 'commissioner'},
+  {title: 'Host / Venue', value: 'host'},
+  {title: 'Presenter', value: 'presenter'},
+  {title: 'Organizer', value: 'organizer'},
+  {title: 'Producer', value: 'producer'},
+  {title: 'Community Partner', value: 'communityPartner'},
+  {title: 'Resource Provider', value: 'resourceProvider'},
+  {title: 'Exhibitor', value: 'exhibitor'},
+  {title: 'Supporter', value: 'supporter'},
+  {title: 'Other', value: 'other'},
+] as const
