@@ -183,7 +183,7 @@ export const project = defineType({
     prepare({
       title,
       date,
-      dateSpecificity,
+      dateSpecificity = 'day',
       category0,
       category1,
       category2,

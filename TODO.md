@@ -1,0 +1,2 @@
+- Review comment at @packages/sanity/src/schema/documents/index.ts at line 9:
+  Update PROJECT.MD to record affiliation, collaborator, and venue as newly registered document types in the status and decisions, and revise the open content-type question to distinguish these decided types from unresolved questions. Limit the change to documenting decisions evidenced by the document registrations in the schema index.
