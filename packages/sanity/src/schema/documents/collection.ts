@@ -1,4 +1,4 @@
-import {FolderIcon} from '@sanity/icons/Folder'
+import {TiersIcon} from '@sanity/icons/Tiers'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
 import {COLLECTION_FIELD_GROUPS, COLLECTION_TYPES} from '../common/definitions'
@@ -12,7 +12,7 @@ export const collection = defineType({
   name: 'collection',
   title: 'Collection',
   type: 'document',
-  icon: FolderIcon,
+  icon: TiersIcon,
   groups: COLLECTION_FIELD_GROUPS,
 
   description:
@@ -107,7 +107,7 @@ export const collection = defineType({
       return {
         title: title || 'Untitled collection',
         subtitle: [typeTitle, countText].filter(Boolean).join(' · '),
-        media: media || FolderIcon,
+        media: media || TiersIcon,
       }
     },
   },
