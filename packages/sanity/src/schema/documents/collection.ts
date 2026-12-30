@@ -62,6 +62,16 @@ export const collection = defineType({
     }),
 
     defineField({
+      name: 'isActive',
+      title: 'Active',
+      type: 'boolean',
+      group: ['details', 'publishing'],
+      initialValue: true,
+      description:
+        'Turn on to show this collection on the website. Turn off to hide it. The projects inside it are not deleted or changed.',
+    }),
+
+    defineField({
       name: 'coverImage',
       title: 'Cover Image',
       type: 'image',
@@ -96,17 +106,19 @@ export const collection = defineType({
       collectionType: 'collectionType',
       projects: 'projects',
       media: 'coverImage',
+      isActive: 'isActive',
     },
-    prepare({title, collectionType, projects, media}) {
+    prepare({title, collectionType, projects, media, isActive}) {
       const typeTitle = COLLECTION_TYPES.find(
         (option) => option.value === collectionType,
       )?.title
       const count = Object.keys(projects || {}).length
       const countText = `${count} ${count === 1 ? 'Project' : 'Projects'}`
+      const status = isActive === false ? '○' : '●'
 
       return {
-        title: title || 'Untitled collection',
-        subtitle: [typeTitle, countText].filter(Boolean).join(' · '),
+        title: `${status} ${title || 'Untitled collection'}`,
+        subtitle: [countText, typeTitle].filter(Boolean).join(' · '),
         media: media || TiersIcon,
       }
     },

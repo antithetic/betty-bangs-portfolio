@@ -123,4 +123,5 @@ export const COLLECTION_FIELD_GROUPS = [
   {name: 'details', title: 'Collection Details', default: true},
   {name: 'projects', title: 'Projects'},
   {name: 'media', title: 'Media'},
+  {name: 'publishing', title: 'Publishing'},
 ]
