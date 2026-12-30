@@ -84,3 +84,24 @@ export const PROJECT_FIELD_GROUPS = [
   {name: 'media', title: 'Media & Documentation'},
   {name: 'publishing', title: 'Publishing'},
 ]
+
+/**
+ * Shared editorial status options used across document schemas.
+ */
+export const STATUS_OPTIONS = [
+  {title: 'Draft', value: 'draft'},
+  {title: 'In Progress', value: 'inProgress'},
+  {title: 'Ready for Review', value: 'readyForReview'},
+  {title: 'Complete', value: 'complete'},
+  {title: 'Archived', value: 'archived'},
+]
+
+/**
+ * Field groups used to organize the Venue document in Sanity Studio.
+ */
+export const VENUE_FIELD_GROUPS = [
+  {name: 'details', title: 'Venue Details'},
+  {name: 'location', title: 'Location & Address'},
+  {name: 'editorial', title: 'About the Venue'},
+  {name: 'media', title: 'Media'},
+]

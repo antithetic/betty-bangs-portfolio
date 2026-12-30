@@ -1,6 +1,7 @@
 import {defineField, defineType} from 'sanity'
 import {ClipboardImageIcon} from '@sanity/icons/ClipboardImage'
 import {PROJECT_FIELD_GROUPS} from '../common/definitions'
+import {STATUS_OPTIONS} from '../common/definitions'
 
 import {affiliationsField} from '../common/affiliationsField'
 import {categoryReferenceField} from '../common/categoryReferenceField'
@@ -14,6 +15,7 @@ import {visibilityField} from '../common/visibilityField'
 import {contentField} from '../common/contentField'
 import {coverImageField} from '../common/coverImageField'
 import {imageGalleryField} from '../common/imageGalleryField'
+import {socialLinksField} from '../common/socialLinksField'
 
 export const project = defineType({
   name: 'project',
@@ -154,5 +156,76 @@ export const project = defineType({
     imageGalleryField({
       group: 'media',
     }),
+
+    socialLinksField({
+      title: 'Online Presence',
+      description:
+        'Explore this project online through its social media links, websites, articles, and other relevant digital platforms.',
+      group: 'details',
+    }),
   ],
+  preview: {
+    select: {
+      title: 'title',
+      date: 'date',
+      dateSpecificity: 'dateSpecificity',
+
+      // Select individual category references
+      category0: 'categories.0.title',
+      category1: 'categories.1.title',
+      category2: 'categories.2.title',
+
+      coverImage: 'coverImage',
+      isFeatured: 'isFeatured',
+      status: 'status',
+    },
+
+    prepare({
+      title,
+      date,
+      dateSpecificity,
+      category0,
+      category1,
+      category2,
+      coverImage,
+      isFeatured,
+      status,
+    }) {
+      const formattedDate = date
+        ? new Intl.DateTimeFormat('en-US', {
+            year: 'numeric',
+            ...(dateSpecificity !== 'year' && {
+              month: 'short',
+            }),
+            ...(dateSpecificity === 'day' && {
+              day: 'numeric',
+            }),
+            timeZone: 'UTC',
+          }).format(new Date(`${date}T00:00:00Z`))
+        : undefined
+
+      const categoryTitles = [category0, category1, category2].filter(Boolean)
+
+      const statusTitle = STATUS_OPTIONS.find(
+        (option) => option.value === status,
+      )?.title
+
+      const metadata = [
+        formattedDate,
+        categoryTitles.length ? categoryTitles.join(', ') : undefined,
+      ]
+        .filter(Boolean)
+        .join(' · ')
+
+      return {
+        title: `${title || 'Untitled Project'}${isFeatured ? ' ★' : ''}`,
+
+        subtitle: [metadata, statusTitle ? ` ${statusTitle}` : undefined]
+          .filter(Boolean)
+          .join(' · '),
+
+        media: coverImage,
+      }
+    },
+  },
 })

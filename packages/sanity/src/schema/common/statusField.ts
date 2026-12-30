@@ -1,4 +1,5 @@
 import {defineField} from 'sanity'
+import {STATUS_OPTIONS} from './definitions'
 
 /**
  * A selectable status option for the reusable Status field.
@@ -100,13 +101,7 @@ export const statusField = ({
   name = 'status',
   title = 'Status',
   description = 'Select the current editorial status of this content. This field tracks its progress through the content creation and review process.',
-  options = [
-    {title: 'Draft', value: 'draft'},
-    {title: 'In Progress', value: 'inProgress'},
-    {title: 'Ready for Review', value: 'readyForReview'},
-    {title: 'Complete', value: 'complete'},
-    {title: 'Archived', value: 'archived'},
-  ],
+  options = STATUS_OPTIONS,
   initialValue = 'draft',
   layout = 'radio',
   group,

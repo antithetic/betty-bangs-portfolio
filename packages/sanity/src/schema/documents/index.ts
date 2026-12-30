@@ -3,6 +3,7 @@ import {project} from './project'
 import {category} from './category'
 import {collaborator} from './collaborator'
 import {tag} from './tag'
+import {venue} from './venue'
 
 export const documentsSchema = [
   affiliation,
@@ -10,4 +11,5 @@ export const documentsSchema = [
   collaborator,
   project,
   tag,
+  venue,
 ]
