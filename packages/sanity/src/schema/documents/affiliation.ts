@@ -2,6 +2,8 @@ import {defineType, defineField} from 'sanity'
 import {AFFILIATION_ENTITY_TYPES} from '../common/definitions'
 import {SchemaIcon} from '@sanity/icons/Schema'
 
+import {socialLinksField} from '../common/socialLinksField'
+
 /**
  * Represents an organization, business, gallery, institution,
  * venue, or other entity associated with Betty's work.
@@ -35,6 +37,21 @@ export const affiliation = defineType({
     }),
 
     defineField({
+      name: 'description',
+      title: 'Description',
+      type: 'text',
+      rows: 3,
+      description: 'Brief description of the organization or entity.',
+    }),
+
+    defineField({
+      name: 'location',
+      title: 'Location',
+      description: 'The city, state, province, or region, if any.',
+      type: 'string',
+    }),
+
+    defineField({
       name: 'entityType',
       title: 'Entity Type',
       type: 'string',
@@ -47,24 +64,14 @@ export const affiliation = defineType({
     }),
 
     defineField({
-      name: 'description',
-      title: 'Description',
-      type: 'text',
-      rows: 3,
-      description: 'Brief description of the organization or entity.',
-    }),
-    defineField({
       name: 'website',
       title: 'Website',
       type: 'url',
       description: 'Official website or online presence.',
     }),
 
-    defineField({
-      name: 'location',
-      title: 'Location',
-      description: 'The city, state, province, or region, if any.',
-      type: 'string',
+    socialLinksField({
+      title: 'Online Presence',
     }),
 
     defineField({

@@ -4,6 +4,7 @@ import {UserIcon} from '@sanity/icons/User'
 import {affiliationsField} from '../common/affiliationsField'
 import {rolesField} from '../common/rolesField'
 import {ROLE_OPTIONS} from '../common/definitions'
+import {socialLinksField} from '../common/socialLinksField'
 
 export const collaborator = defineType({
   name: 'collaborator',
@@ -32,7 +33,13 @@ export const collaborator = defineType({
       },
       validation: (Rule) => Rule.required(),
     }),
-
+    defineField({
+      name: 'bio',
+      title: 'Biography',
+      type: 'text',
+      rows: 3,
+      description: 'A short biography or description of this collaborator.',
+    }),
     defineField({
       name: 'type',
       title: 'Collaborator Type',
@@ -52,31 +59,25 @@ export const collaborator = defineType({
       validation: (Rule) => Rule.required(),
     }),
 
-    affiliationsField({
-      title: 'Affiliations',
-      description:
-        'Add organizations, collectives, galleries, businesses, and other entities this collaborator is associated with.',
-    }),
-
     rolesField({
       title: 'General Roles',
       description:
         'Select general creative, organizational, curatorial, or leadership roles.',
     }),
 
+    affiliationsField({
+      title: 'Affiliations',
+      description:
+        'Add organizations, collectives, galleries, businesses, and other entities this collaborator is associated with.',
+    }),
     defineField({
       name: 'website',
       title: 'Website',
       type: 'url',
       description: 'Website or portfolio URL for this collaborator.',
     }),
-
-    defineField({
-      name: 'bio',
-      title: 'Biography',
-      type: 'text',
-      rows: 4,
-      description: 'A short biography or description of this collaborator.',
+    socialLinksField({
+      title: 'Online Presence',
     }),
 
     defineField({
