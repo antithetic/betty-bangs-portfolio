@@ -2,6 +2,7 @@ import {defineType, defineField, defineArrayMember} from 'sanity'
 import {AFFILIATION_INVOLVEMENT_OPTIONS} from '../common/definitions'
 import {SchemaIcon} from '@sanity/icons/Schema'
 import {AffiliationPreview} from '../components/AffiliationPreview'
+
 /**
  * Represents an affiliation's involvement in a document.
  *
@@ -61,11 +62,20 @@ export const affiliationEntry = defineType({
       involvement: 'involvement',
     },
     prepare({title, media, involvementType, involvement}) {
+      const involvementTitles = (
+        Array.isArray(involvementType) ? involvementType : []
+      )
+        .map(
+          (type: string) =>
+            AFFILIATION_INVOLVEMENT_OPTIONS.find(
+              (option) => option.value === type,
+            )?.title || type,
+        )
+        .filter(Boolean)
+
       return {
         title: title || 'Unnamed affiliation',
-        subtitle: Array.isArray(involvementType)
-          ? involvementType.join(', ')
-          : undefined,
+        subtitle: involvementTitles.join(', ') || undefined,
         media: media || SchemaIcon,
         description: involvement,
       }
