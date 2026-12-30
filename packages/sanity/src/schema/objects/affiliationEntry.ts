@@ -1,6 +1,7 @@
-import {defineType, defineField, defineArrayMember} from 'sanity'
-import {AFFILIATION_INVOLVEMENT_OPTIONS} from '../common/definitions'
 import {SchemaIcon} from '@sanity/icons/Schema'
+import {defineArrayMember, defineField, defineType} from 'sanity'
+
+import {AFFILIATION_INVOLVEMENT_OPTIONS} from '../common/definitions'
 import {AffiliationPreview} from '../components/AffiliationPreview'
 
 /**

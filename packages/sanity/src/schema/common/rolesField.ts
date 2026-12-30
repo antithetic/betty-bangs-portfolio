@@ -1,4 +1,5 @@
-import {defineField, defineArrayMember} from 'sanity'
+import {defineArrayMember, defineField} from 'sanity'
+
 import {ROLE_OPTIONS} from './definitions'
 
 interface RoleFieldOptions {

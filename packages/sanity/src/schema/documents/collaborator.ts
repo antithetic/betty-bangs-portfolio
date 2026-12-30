@@ -1,9 +1,9 @@
-import {defineType, defineField} from 'sanity'
 import {UserIcon} from '@sanity/icons/User'
+import {defineField, defineType} from 'sanity'
 
 import {affiliationsField} from '../common/affiliationsField'
-import {rolesField} from '../common/rolesField'
 import {ROLE_OPTIONS} from '../common/definitions'
+import {rolesField} from '../common/rolesField'
 import {socialLinksField} from '../common/socialLinksField'
 
 export const collaborator = defineType({

@@ -1,5 +1,5 @@
-import {defineField, defineType} from 'sanity'
 import {TagIcon} from '@sanity/icons/Tag'
+import {defineField, defineType} from 'sanity'
 
 export const tag = defineType({
   name: 'tag',

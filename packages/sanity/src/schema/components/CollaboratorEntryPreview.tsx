@@ -1,5 +1,5 @@
 import {UserIcon} from '@sanity/icons/User'
-import {Flex, Box} from '@sanity/ui'
+import {Box, Flex} from '@sanity/ui'
 import type {PreviewProps} from 'sanity'
 
 /**
@@ -21,9 +21,7 @@ interface CollaboratorEntryPreviewProps extends PreviewProps {
  * has been provided.
  */
 export function CollaboratorEntryPreview(props: CollaboratorEntryPreviewProps) {
-  const roles = Array.isArray(props.roles)
-    ? props.roles.join(', ')
-    : undefined
+  const roles = Array.isArray(props.roles) ? props.roles.join(', ') : undefined
 
   const previewProps: PreviewProps = {
     ...props,
@@ -33,9 +31,7 @@ export function CollaboratorEntryPreview(props: CollaboratorEntryPreviewProps) {
 
   return (
     <Flex align="center" gap={2}>
-      <Box flex={1}>
-        {props.renderDefault(previewProps)}
-      </Box>
+      <Box flex={1}>{props.renderDefault(previewProps)}</Box>
     </Flex>
   )
 }

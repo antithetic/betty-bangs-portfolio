@@ -1,15 +1,14 @@
+import {FaLinkedin} from 'react-icons/fa'
+import {FiGlobe} from 'react-icons/fi'
 import {
+  SiBluesky,
+  SiFacebook,
   SiInstagram,
   SiTiktok,
   SiX,
   SiYoutube,
-  SiFacebook,
-  SiBluesky,
 } from 'react-icons/si'
-
-import {FaLinkedin} from 'react-icons/fa'
-import {FiGlobe} from 'react-icons/fi'
-import {defineField, defineArrayMember} from 'sanity'
+import {defineArrayMember, defineField} from 'sanity'
 
 /**
  * Maps social platform values to their respective icons.

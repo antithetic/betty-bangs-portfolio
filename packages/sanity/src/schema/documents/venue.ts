@@ -1,6 +1,7 @@
-import {defineType, defineField} from 'sanity'
-import {coverImageField} from '../common/coverImageField'
 import {MarkerIcon} from '@sanity/icons/Marker'
+import {defineField, defineType} from 'sanity'
+
+import {coverImageField} from '../common/coverImageField'
 import {VENUE_FIELD_GROUPS} from '../common/definitions'
 import {socialLinksField} from '../common/socialLinksField'
 
