@@ -1,6 +1,7 @@
 import {visionTool} from '@sanity/vision'
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
+import {media} from 'sanity-plugin-media'
 
 import {schemaTypes} from './schema'
 
@@ -11,7 +12,7 @@ export const sanityConfig = defineConfig({
   projectId: '4x762fub',
   dataset: 'production',
 
-  plugins: [structureTool(), visionTool()],
+  plugins: [structureTool(), media(), visionTool()],
 
   schema: {
     types: schemaTypes,
