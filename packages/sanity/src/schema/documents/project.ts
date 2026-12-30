@@ -1,15 +1,14 @@
 import {ClipboardImageIcon} from '@sanity/icons/ClipboardImage'
-import {defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
 
 import {affiliationsField} from '../common/affiliationsField'
 import {categoryReferenceField} from '../common/categoryReferenceField'
 import {collaborationTypeField} from '../common/collaborationTypeField'
-import {collaboratorsField} from '../common/collaboratosrField'
+import {collaboratorsField} from '../common/collaboratorsField'
 import {contentField} from '../common/contentField'
 import {coverImageField} from '../common/coverImageField'
 import {dateFields} from '../common/dateFields'
-import {PROJECT_FIELD_GROUPS} from '../common/definitions'
-import {STATUS_OPTIONS} from '../common/definitions'
+import {PROJECT_FIELD_GROUPS, STATUS_OPTIONS} from '../common/definitions'
 import {imageGalleryField} from '../common/imageGalleryField'
 import {rolesField} from '../common/rolesField'
 import {socialLinksField} from '../common/socialLinksField'
@@ -59,30 +58,48 @@ export const project = defineType({
       rows: 3,
       group: 'editorial',
       description:
-        'Write a concise overview of the project. Explain what it is, its purpose, and any important context that helps visitors understand the work. This description should be suitable for display on the website. ',
+        'Write a concise overview of the project. Explain what it is, its purpose, and any important context that helps visitors understand the work. This description should be suitable for display on the website.',
       validation: (Rule) =>
         Rule.required()
           .min(10)
           .max(500)
-          .error('Description must be between 10 and 500 characters.'),
+          .error('A description of 10 to 500 characters is required.'),
     }),
 
     defineField({
-      name: 'venue',
-      title: 'Venue',
-      type: 'string',
+      name: 'venues',
+      title: 'Venues',
+      type: 'array',
       group: 'details',
       description:
-        'Enter the name of the venue, organization, or physical space where the project took place. Leave blank if the project does not have a specific venue.',
+        'Select where this project took place. If there is no venue to select, leave this empty and use Location instead.',
+      of: [defineArrayMember({type: 'reference', to: [{type: 'venue'}]})],
+      hidden: ({document, value}) =>
+        !value?.length && Boolean(document?.location),
+      validation: (Rule) =>
+        Rule.unique().custom((venues, context) =>
+          venues?.length && context.document?.location
+            ? 'Use either Venues or Location, not both.'
+            : true,
+        ),
     }),
 
     defineField({
       name: 'location',
       title: 'Location',
-      group: 'details',
       type: 'string',
+      group: 'details',
       description:
-        'Enter the city, state or region, and country where the project took place. For example: San Diego, California, USA.',
+        'Use only when there is no venue. Enter the city, state or region, and country. For example: San Diego, California, USA.',
+      hidden: ({document, value}) =>
+        !value && Array.isArray(document?.venues) && document.venues.length > 0,
+      validation: (Rule) =>
+        Rule.custom((location, context) => {
+          const venues = context.document?.venues
+          return location && Array.isArray(venues) && venues.length
+            ? 'Use either Venues or Location, not both.'
+            : true
+        }),
     }),
 
     categoryReferenceField({
@@ -98,12 +115,14 @@ export const project = defineType({
       description:
         'Select tags that describe this project, its themes, subject matter, and cultural relevance. Use existing tags whenever possible and avoid selecting tags that are not meaningfully relevant.',
     }),
+
     statusField({
       title: 'Project Status',
       description:
         'Track the editorial progress of this project from initial development through completion or archival.',
       group: 'publishing',
     }),
+
     defineField({
       name: 'isFeatured',
       title: 'Featured Project',
@@ -164,6 +183,7 @@ export const project = defineType({
       group: 'details',
     }),
   ],
+
   preview: {
     select: {
       title: 'title',
@@ -210,21 +230,14 @@ export const project = defineType({
         (option) => option.value === status,
       )?.title
 
-      const metadata = [
-        formattedDate,
-        categoryTitles.length ? categoryTitles.join(', ') : undefined,
-      ]
+      const subtitle = [formattedDate, categoryTitles.join(', '), statusTitle]
         .filter(Boolean)
         .join(' · ')
 
       return {
         title: `${title || 'Untitled Project'}${isFeatured ? ' ★' : ''}`,
-
-        subtitle: [metadata, statusTitle ? ` ${statusTitle}` : undefined]
-          .filter(Boolean)
-          .join(' · '),
-
-        media: coverImage,
+        subtitle,
+        media: coverImage || ClipboardImageIcon,
       }
     },
   },
