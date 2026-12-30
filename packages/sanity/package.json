@@ -5,6 +5,9 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "scripts": {
+    "lint": "eslint . --fix"
+  },
   "dependencies": {
     "@sanity/vision": "^7.1.0",
     "react": "^19.2.4",
