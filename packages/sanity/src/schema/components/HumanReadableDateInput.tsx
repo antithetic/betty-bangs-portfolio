@@ -1,6 +1,5 @@
-
 import {Stack, Text} from '@sanity/ui'
-import {useFormValue, type DateInputProps} from 'sanity'
+import {type DateInputProps, useFormValue} from 'sanity'
 
 export type DateSpecificity = 'year' | 'month' | 'day'
 
@@ -104,9 +103,8 @@ export function createHumanReadableDateInput(
   formatPreview: DatePreviewFormatter,
 ) {
   return function HumanReadableDateInput(props: DateInputProps) {
-    const specificity = useFormValue([
-      specificityField,
-    ]) as DateSpecificity | undefined
+    const specificity = useFormValue([specificityField]) as
+      DateSpecificity | undefined
 
     const selectedSpecificity = specificity || 'day'
 
@@ -121,19 +119,13 @@ export function createHumanReadableDateInput(
 
     const preview =
       formattedDate && temporalStatus
-        ? formatPreview(
-            formattedDate,
-            selectedSpecificity,
-            temporalStatus,
-          )
+        ? formatPreview(formattedDate, selectedSpecificity, temporalStatus)
         : undefined
 
     return (
       <Stack gap={2}>
         {preview && (
           <Stack gap={3}>
-           
-
             <Text size={2} weight="medium">
               {preview}
             </Text>

@@ -1,5 +1,5 @@
 import {SchemaIcon} from '@sanity/icons/Schema'
-import {Flex, Box} from '@sanity/ui'
+import {Box, Flex} from '@sanity/ui'
 import type {PreviewProps} from 'sanity'
 
 /**
@@ -34,9 +34,7 @@ export function AffiliationPreview(props: AffiliationPreviewProps) {
 
   return (
     <Flex align="center" gap={2}>
-      <Box flex={1}>
-        {props.renderDefault(previewProps)}
-      </Box>
+      <Box flex={1}>{props.renderDefault(previewProps)}</Box>
     </Flex>
   )
 }

@@ -1,7 +1,7 @@
-import {defineType, defineField} from 'sanity'
-import {AFFILIATION_ENTITY_TYPES} from '../common/definitions'
 import {SchemaIcon} from '@sanity/icons/Schema'
+import {defineField, defineType} from 'sanity'
 
+import {AFFILIATION_ENTITY_TYPES} from '../common/definitions'
 import {socialLinksField} from '../common/socialLinksField'
 
 /**

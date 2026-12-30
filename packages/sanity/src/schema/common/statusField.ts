@@ -1,4 +1,5 @@
 import {defineField} from 'sanity'
+
 import {STATUS_OPTIONS} from './definitions'
 
 /**

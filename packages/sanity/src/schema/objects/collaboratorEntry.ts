@@ -1,7 +1,8 @@
-import {defineType, defineField, defineArrayMember} from 'sanity'
 import {UserIcon} from '@sanity/icons/User'
+import {defineArrayMember, defineField, defineType} from 'sanity'
+
 import {ROLE_OPTIONS} from '../common/definitions'
-import {CollaboratorEntryPreview} from '../components/CollaboratorEntryPreview'
+// import {CollaboratorEntryPreview} from '../components/CollaboratorEntryPreview'
 
 export const collaboratorEntry = defineType({
   name: 'contentCollaborator',
@@ -9,7 +10,7 @@ export const collaboratorEntry = defineType({
   type: 'object',
 
   components: {
-    preview: CollaboratorEntryPreview,
+    // preview: CollaboratorEntryPreview,
   },
 
   fields: [
@@ -54,14 +55,6 @@ export const collaboratorEntry = defineType({
       contribution: 'contribution',
     },
 
-    // prepare({title, media, roles, contribution}) {
-    //   return {
-    //     title: title || 'Unnamed collaborator',
-    //     subtitle: Array.isArray(roles) ? roles.join(', ') : undefined,
-    //     media: media || UserIcon,
-    //     description: contribution,
-    //   }
-    // },
     prepare({title, media, roles, contribution}) {
       const roleTitles = (Array.isArray(roles) ? roles : [])
         .map(

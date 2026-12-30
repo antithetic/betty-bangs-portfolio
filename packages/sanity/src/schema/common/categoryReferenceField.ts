@@ -1,4 +1,4 @@
-import {defineField, defineArrayMember} from 'sanity'
+import {defineArrayMember, defineField} from 'sanity'
 
 /**
  * Configuration options for the reusable Category reference field.

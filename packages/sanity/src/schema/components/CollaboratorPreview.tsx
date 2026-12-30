@@ -1,70 +1,60 @@
-
 import {useEffect, useState} from 'react'
 import {useClient, useFormValue} from 'sanity'
-import {UserIcon} from '@sanity/icons/User'
+
 import {ROLE_OPTIONS} from '../common/definitions'
 
-interface CollaboratorPreviewProps {
-  document: {
-    displayed?: {
-      name?: string
-      image?: {
-        asset?: {
-          _ref?: string
-        }
-      }
-      roles?: string[]
-      affiliations?: Array<{
-        affiliation?: {
-          _ref?: string
-        }
-      }>
-    }
-  }
-}
-
-export function CollaboratorPreview(props: any) {
+export function CollaboratorPreview() {
   const client = useClient({apiVersion: '2025-01-01'})
   const document = useFormValue([]) as any
 
   const [affiliationNames, setAffiliationNames] = useState<string[]>([])
 
-  const affiliations = document?.affiliations || []
+  // a string only changes when the referenced IDs change
+  const affiliationIds: string = (document?.affiliations || [])
+    .map((entry: any) => entry?.affiliation?._ref)
+    .filter(Boolean)
+    .join(',')
 
   useEffect(() => {
-    const ids = affiliations
-      .map((entry: any) => entry?.affiliation?._ref)
-      .filter(Boolean)
+    if (!affiliationIds) return
 
-    if (!ids.length) {
-      setAffiliationNames([])
-      return
-    }
+    let cancelled = false
+    const ids = affiliationIds.split(',')
 
     client
-      .fetch(
-        `*[_id in $ids]{_id, name}`,
-        {ids},
-      )
+      .fetch(`*[_id in $ids]{_id, name}`, {ids})
       .then((results: Array<{_id: string; name: string}>) => {
-        setAffiliationNames(results.map((item) => item.name))
+        if (cancelled) return
+        // keep the order used in the document
+        setAffiliationNames(
+          ids.flatMap(
+            (id) => results.find((item) => item._id === id)?.name ?? [],
+          ),
+        )
       })
-      .catch(() => setAffiliationNames([]))
-  }, [client, JSON.stringify(affiliations)])
+      .catch(() => {
+        if (!cancelled) setAffiliationNames([])
+      })
+
+    // ignore responses that arrive after the IDs have changed
+    return () => {
+      cancelled = true
+    }
+  }, [client, affiliationIds])
 
   const roles = (document?.roles || [])
-  .slice(0, 3)
-  .map(
-    (role) =>
-      ROLE_OPTIONS.find((option) => option.value === role)?.title || role,
-  )
+    .slice(0, 3)
+    .map(
+      (role: string) =>
+        ROLE_OPTIONS.find((option) => option.value === role)?.title || role,
+    )
 
-const subtitle = [
-  affiliationNames.join(', '),
-  roles.join(', '),
-]
-  .filter(Boolean)
-  .join(' · ')
+  const subtitle = [
+    affiliationIds ? affiliationNames.join(', ') : '',
+    roles.join(', '),
+  ]
+    .filter(Boolean)
+    .join(' · ')
 
   return (
     <div style={{padding: '8px 0'}}>

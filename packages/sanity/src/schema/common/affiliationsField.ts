@@ -1,4 +1,4 @@
-import {defineField, defineArrayMember} from 'sanity'
+import {defineArrayMember, defineField} from 'sanity'
 
 interface AffiliationsFieldOptions {
   /**
