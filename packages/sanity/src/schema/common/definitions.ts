@@ -67,3 +67,20 @@ export const AFFILIATION_INVOLVEMENT_OPTIONS = [
   {title: 'Supporter', value: 'supporter'},
   {title: 'Other', value: 'other'},
 ] as const
+
+/**
+ * Field groups used to organize the Project document in Sanity Studio.
+ *
+ * Groups provide editors with a structured way to navigate
+ * project information, collaboration details, media, and publishing settings.
+ */
+/**
+ * Field groups used to organize the Project document in Sanity Studio.
+ */
+export const PROJECT_FIELD_GROUPS = [
+  {name: 'details', title: 'Project Details', default: true},
+  {name: 'editorial', title: 'Editorial'},
+  {name: 'people', title: 'People & Partners'},
+  {name: 'media', title: 'Media & Documentation'},
+  {name: 'publishing', title: 'Publishing'},
+]

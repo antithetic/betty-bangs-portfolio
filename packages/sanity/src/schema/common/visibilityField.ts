@@ -31,6 +31,8 @@ interface IsPublicFieldOptions {
    * @default false
    */
   initialValue?: boolean
+
+  group?: string
 }
 
 /**
@@ -58,11 +60,13 @@ export const visibilityField = ({
   title = 'Publicly Visible',
   description = 'When enabled, this content can appear on the public-facing website.',
   initialValue = false,
+  group,
 }: IsPublicFieldOptions = {}) =>
   defineField({
     name,
     title,
     type: 'boolean',
     description,
+    group,
     initialValue,
   })

@@ -20,6 +20,8 @@ interface CollaboratorsFieldOptions {
    * Collaboration type value that makes this field visible.
    */
   visibleWhen?: string
+
+  group?: string
 }
 
 /**
@@ -39,12 +41,14 @@ export const collaboratorsField = ({
   title = 'Collaborators',
   description = 'Add the artists, organizers, organizations, collectives, or other contributors involved in this project.',
   visibleWhen = 'collaborative',
+  group,
 }: CollaboratorsFieldOptions = {}) =>
   defineField({
     name,
     title,
     type: 'array',
     description,
+    group,
     hidden: ({document}) => document?.collaborationType !== visibleWhen,
     of: [
       defineArrayMember({

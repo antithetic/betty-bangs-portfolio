@@ -60,6 +60,8 @@ interface StatusFieldOptions {
    * @default 'radio'
    */
   layout?: 'radio' | 'dropdown'
+
+  group?: string
 }
 
 /**
@@ -107,12 +109,14 @@ export const statusField = ({
   ],
   initialValue = 'draft',
   layout = 'radio',
+  group,
 }: StatusFieldOptions = {}) =>
   defineField({
     name,
     title,
     type: 'string',
     description,
+    group,
     initialValue,
     options: {
       list: options,

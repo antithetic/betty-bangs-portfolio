@@ -38,6 +38,8 @@ interface CollaborationTypeFieldOptions {
    * @default 'radio'
    */
   layout?: 'radio' | 'dropdown'
+
+  group?: string
 }
 
 /**
@@ -61,6 +63,7 @@ export const collaborationTypeField = ({
   description = 'Indicate whether this project was created independently or in collaboration with other artists, organizers, organizations, or contributors.',
   initialValue = 'solo',
   layout = 'radio',
+  group,
 }: CollaborationTypeFieldOptions = {}) =>
   defineField({
     name,
@@ -68,6 +71,7 @@ export const collaborationTypeField = ({
     type: 'string',
     description,
     initialValue,
+    group,
     options: {
       list: [
         {title: 'Solo', value: 'solo'},

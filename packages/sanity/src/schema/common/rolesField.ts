@@ -16,6 +16,8 @@ interface RoleFieldOptions {
    * Description displayed below the field in Sanity Studio.
    */
   description?: string
+
+  group?: string
 }
 
 /**
@@ -31,12 +33,14 @@ export const rolesField = ({
   name = 'roles',
   title = "Collaborator's Role",
   description = 'Select creative, organizational, curatorial, or leadership roles.',
+  group,
 }: RoleFieldOptions = {}) =>
   defineField({
     name,
     title,
     type: 'array',
     description,
+    group,
     of: [
       defineArrayMember({
         type: 'string',

@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {ClipboardImageIcon} from '@sanity/icons/ClipboardImage'
+import {PROJECT_FIELD_GROUPS} from '../common/definitions'
 
 import {affiliationsField} from '../common/affiliationsField'
 import {categoryReferenceField} from '../common/categoryReferenceField'
@@ -11,18 +12,21 @@ import {rolesField} from '../common/rolesField'
 import {statusField} from '../common/statusField'
 import {visibilityField} from '../common/visibilityField'
 import {contentField} from '../common/contentField'
+import {coverImageField} from '../common/coverImageField'
+import {imageGalleryField} from '../common/imageGalleryField'
 
 export const project = defineType({
   name: 'project',
   title: 'Project',
   type: 'document',
   icon: ClipboardImageIcon,
-
+  groups: PROJECT_FIELD_GROUPS,
   fields: [
     defineField({
       name: 'title',
       title: 'Project Title',
       type: 'string',
+      group: 'details',
       description:
         'Enter the name of the project as it should appear on the website. Keep it concise, clear, and recognizable. Maximum 120 characters.',
       validation: (Rule) => Rule.required().max(120),
@@ -32,6 +36,7 @@ export const project = defineType({
       name: 'slug',
       title: 'Website Path',
       type: 'slug',
+      group: 'details',
       description:
         'The unique URL-friendly path for this project. Select Generate to create it from the project title. You can edit it manually if needed. Avoid changing it after the project has been published.',
       options: {
@@ -41,15 +46,18 @@ export const project = defineType({
       validation: (Rule) => Rule.required(),
     }),
 
-    ...dateFields(),
+    ...dateFields({
+      group: 'details',
+    }),
 
     defineField({
       name: 'description',
       title: 'Description',
       type: 'text',
       rows: 3,
+      group: 'editorial',
       description:
-        'Write a concise overview of the project. Explain what it is, its purpose, and any important context that helps visitors understand the work. This description should be suitable for display on the website.',
+        'Write a concise overview of the project. Explain what it is, its purpose, and any important context that helps visitors understand the work. This description should be suitable for display on the website. ',
       validation: (Rule) =>
         Rule.required()
           .min(10)
@@ -61,6 +69,7 @@ export const project = defineType({
       name: 'venue',
       title: 'Venue',
       type: 'string',
+      group: 'details',
       description:
         'Enter the name of the venue, organization, or physical space where the project took place. Leave blank if the project does not have a specific venue.',
     }),
@@ -68,6 +77,7 @@ export const project = defineType({
     defineField({
       name: 'location',
       title: 'Location',
+      group: 'details',
       type: 'string',
       description:
         'Enter the city, state or region, and country where the project took place. For example: San Diego, California, USA.',
@@ -75,12 +85,14 @@ export const project = defineType({
 
     categoryReferenceField({
       title: 'Project Types',
+      group: 'details',
       description:
         'Select one or more categories that describe the type of work, activity, or presentation represented by this project. Use the shared Category list to keep classifications consistent across the website.',
     }),
 
     tagReferenceField({
       title: 'Project Tags',
+      group: 'details',
       description:
         'Select tags that describe this project, its themes, subject matter, and cultural relevance. Use existing tags whenever possible and avoid selecting tags that are not meaningfully relevant.',
     }),
@@ -88,11 +100,13 @@ export const project = defineType({
       title: 'Project Status',
       description:
         'Track the editorial progress of this project from initial development through completion or archival.',
+      group: 'publishing',
     }),
     defineField({
       name: 'isFeatured',
       title: 'Featured Project',
       type: 'boolean',
+      group: 'publishing',
       description:
         'Highlight this project in featured sections of the portfolio.',
       initialValue: false,
@@ -100,6 +114,7 @@ export const project = defineType({
 
     visibilityField({
       title: 'Project Visibility?',
+      group: 'publishing',
       description:
         'When enabled, this project appears on the public-facing portfolio website. Public projects must also be published in Sanity.',
     }),
@@ -108,22 +123,36 @@ export const project = defineType({
       title: "Betty's Roles",
       description:
         'Select your creative, organizational, curatorial, or leadership roles in this project.',
+      group: 'people',
     }),
 
     collaborationTypeField({
       title: 'Project Collaboration',
+      group: 'people',
     }),
 
     collaboratorsField({
       title: 'Project collaborators',
+      group: 'people',
     }),
 
     contentField({
       title: 'Project Story',
       description:
-        'Describe the concept, creative process, and significance of this project.',
+        "Explore the project's concept, creative process, inspiration, and significance. Describe the ideas behind the work, how it was developed, the materials or techniques involved, and the impact or meaning it holds for the artist, collaborators, or community.",
+      group: 'editorial',
     }),
 
-    affiliationsField(),
+    affiliationsField({
+      group: 'people',
+    }),
+
+    coverImageField({
+      group: 'media',
+    }),
+
+    imageGalleryField({
+      group: 'media',
+    }),
   ],
 })

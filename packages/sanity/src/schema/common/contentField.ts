@@ -15,6 +15,8 @@ interface ContentFieldOptions {
    * Description displayed below the field in Sanity Studio.
    */
   description?: string
+
+  group?: string
 }
 
 /**
@@ -30,12 +32,14 @@ export const contentField = ({
   name = 'content',
   title = 'Content',
   description = 'Write and format your content here.',
+  group,
 }: ContentFieldOptions = {}) =>
   defineField({
     name,
     title,
     type: 'array',
     description,
+    group,
     of: [
       defineArrayMember({
         type: 'block',

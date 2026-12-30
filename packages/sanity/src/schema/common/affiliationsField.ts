@@ -15,6 +15,8 @@ interface AffiliationsFieldOptions {
    * Description displayed below the field in Sanity Studio.
    */
   description?: string
+
+  group?: string
 }
 
 /**
@@ -30,12 +32,14 @@ export const affiliationsField = ({
   name = 'affiliations',
   title = 'Affiliations & Support',
   description = 'Add the organizations, galleries, businesses, sponsors, venues, and other entities that helped develop, support, or bring this work to completion.',
+  group,
 }: AffiliationsFieldOptions = {}) =>
   defineField({
     name,
     title,
     type: 'array',
     description,
+    group,
     of: [
       defineArrayMember({
         type: 'affiliationEntry',
