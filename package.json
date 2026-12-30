@@ -20,5 +20,11 @@
     "eslint": "^10.17.0",
     "prettier": "^3.10.3",
     "turbo": "^2.11.17"
+  },
+  "prettier": {
+    "bracketSpacing": false,
+    "printWidth": 80,
+    "semi": false,
+    "singleQuote": true
   }
 }

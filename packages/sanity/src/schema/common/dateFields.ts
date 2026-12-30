@@ -114,15 +114,12 @@ export const dateFields = ({
       Rule.custom((endDate, context) => {
         if (!endDate) return true
 
-        const document = context.document as
-          {date?: string; projectDateEnd?: boolean} | undefined
+        const document = context.document as {date?: string; projectDateEnd?: boolean} | undefined
 
         if (!document?.projectDateEnd) return true
         if (!document.date) return true
 
-        return endDate >= document.date
-          ? true
-          : 'End date cannot be before the start date.'
+        return endDate >= document.date ? true : 'End date cannot be before the start date.'
       }),
   }),
 

@@ -10,6 +10,7 @@
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@sanity/icons": "^5.4.1",
     "@sanity/vision": "^7.1.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
@@ -25,7 +26,7 @@
   },
   "prettier": {
     "bracketSpacing": false,
-    "printWidth": 100,
+    "printWidth": 80,
     "semi": false,
     "singleQuote": true
   }
