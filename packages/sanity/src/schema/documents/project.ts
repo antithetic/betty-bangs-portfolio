@@ -1,9 +1,14 @@
-import {defineField, defineType, defineArrayMember} from 'sanity'
+import {defineField, defineType} from 'sanity'
 import {ClipboardImageIcon} from '@sanity/icons/ClipboardImage'
 
 import {categoryReferenceField} from '../common/categoryReferenceField'
+import {collaboratorsField} from '../common/collaboratosrField'
+import {collaborationTypeField} from '../common/collaborationTypeField'
 import {dateFields} from '../common/dateFields'
 import {tagReferenceField} from '../common/tagReferenceField'
+import {roleField} from '../common/roleField'
+import {statusField} from '../common/statusField'
+import {visibilityField} from '../common/visibilityField'
 
 export const project = defineType({
   name: 'project',
@@ -77,5 +82,32 @@ export const project = defineType({
       description:
         'Select tags that describe this project, its themes, subject matter, and cultural relevance. Use existing tags whenever possible and avoid selecting tags that are not meaningfully relevant.',
     }),
+    statusField({
+      title: 'Project Status',
+      description:
+        'Track the editorial progress of this project from initial development through completion or archival.',
+    }),
+    defineField({
+      name: 'isFeatured',
+      title: 'Featured Project',
+      type: 'boolean',
+      description:
+        'Highlight this project in featured sections of the portfolio.',
+      initialValue: false,
+    }),
+
+    visibilityField({
+      title: 'Project Visibility?',
+      description:
+        'When enabled, this project appears on the public-facing portfolio website. Public projects must also be published in Sanity.',
+    }),
+
+    roleField(),
+
+    collaborationTypeField({
+      title: 'Project Collaboration',
+    }),
+
+    collaboratorsField(),
   ],
 })
