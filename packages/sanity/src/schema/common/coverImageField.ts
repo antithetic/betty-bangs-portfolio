@@ -1,10 +1,13 @@
 import {defineField} from 'sanity'
 
+/** Options for {@link coverImageField}. */
 interface CoverImageFieldOptions {
   name?: string
   title?: string
   description?: string
   group?: string
+  /** Blocks publishing until an image is added. Defaults to `false`. */
+  required?: boolean
 }
 
 /**
@@ -24,6 +27,7 @@ export const coverImageField = ({
   title = 'Cover Image',
   description = 'Select the primary image used to represent this document or entity.',
   group,
+  required = false,
 }: CoverImageFieldOptions = {}) =>
   defineField({
     name,
@@ -34,12 +38,25 @@ export const coverImageField = ({
     options: {
       hotspot: true,
     },
+    validation: (Rule) =>
+      required
+        ? Rule.required()
+            .assetRequired()
+            .error('Add an image before publishing.')
+        : Rule,
     fields: [
       defineField({
         name: 'alt',
         title: 'Alternative Text',
         type: 'string',
         description: 'Describe the image for accessibility and screen readers.',
+        validation: (Rule) =>
+          Rule.custom((alt, context) => {
+            const image = context.parent as {asset?: unknown} | undefined
+            return image?.asset && !alt
+              ? 'Add alternative text for accessibility.'
+              : true
+          }).warning(),
       }),
       defineField({
         name: 'caption',

@@ -1,5 +1,6 @@
 import {defineArrayMember, defineField} from 'sanity'
 
+/** Options for {@link imageGalleryField}. */
 interface ImageGalleryFieldOptions {
   name?: string
   title?: string
@@ -22,7 +23,7 @@ interface ImageGalleryFieldOptions {
 export const imageGalleryField = ({
   name = 'gallery',
   title = 'Image Gallery',
-  description = 'Add images related to this document or entity. Arrange them in the desired display order.',
+  description = 'Add images related to this document or entity. Drag to arrange them in the display order.',
   group,
 }: ImageGalleryFieldOptions = {}) =>
   defineField({
@@ -31,12 +32,19 @@ export const imageGalleryField = ({
     type: 'array',
     group,
     description,
+    options: {
+      layout: 'grid',
+    },
     of: [
       defineArrayMember({
         type: 'image',
         options: {
           hotspot: true,
         },
+        validation: (Rule) =>
+          Rule.required()
+            .assetRequired()
+            .error('Upload an image or remove this empty item.'),
         fields: [
           defineField({
             name: 'alt',
@@ -44,6 +52,13 @@ export const imageGalleryField = ({
             type: 'string',
             description:
               'Describe the image for accessibility and screen readers.',
+            validation: (Rule) =>
+              Rule.custom((alt, context) => {
+                const image = context.parent as {asset?: unknown} | undefined
+                return image?.asset && !alt
+                  ? 'Add alternative text for accessibility.'
+                  : true
+              }).warning(),
           }),
           defineField({
             name: 'caption',

@@ -1,4 +1,5 @@
 import {affiliation} from './affiliation'
+import {artwork} from './artwork'
 import {category} from './category'
 import {collaborator} from './collaborator'
 import {collection} from './collection'
@@ -15,6 +16,7 @@ import {venue} from './venue'
 export const documentsSchema = [
   // documents
   affiliation,
+  artwork,
   category,
   collaborator,
   collection,

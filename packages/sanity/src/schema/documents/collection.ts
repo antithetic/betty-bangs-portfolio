@@ -82,14 +82,20 @@ export const collection = defineType({
         'Optional. The image that represents this collection. After uploading, use the crop tool to keep the important part in view.',
     }),
 
+    /** Projects and artworks, in display order. */
     defineField({
       name: 'projects',
-      title: 'Projects',
+      title: 'Items',
       type: 'array',
       group: 'projects',
       description:
-        'Click "Add item" to choose existing projects. Drag to reorder them; this sets their display order. Each project can be added only once.',
-      of: [defineArrayMember({type: 'reference', to: [{type: 'project'}]})],
+        'Add projects or artworks, then drag to set their display order.',
+      of: [
+        defineArrayMember({
+          type: 'reference',
+          to: [{type: 'project'}, {type: 'artwork'}],
+        }),
+      ],
       validation: (Rule) => Rule.unique(),
     }),
 
@@ -104,6 +110,7 @@ export const collection = defineType({
     seoField(),
   ],
 
+  /** List preview showing active status, item count and grouping. */
   preview: {
     select: {
       title: 'title',
@@ -117,7 +124,7 @@ export const collection = defineType({
         (option) => option.value === collectionType,
       )?.title
       const count = Object.keys(projects || {}).length
-      const countText = `${count} ${count === 1 ? 'Project' : 'Projects'}`
+      const countText = `${count} ${count === 1 ? 'Item' : 'Items'}`
       const status = isActive === false ? '○' : '●'
 
       return {

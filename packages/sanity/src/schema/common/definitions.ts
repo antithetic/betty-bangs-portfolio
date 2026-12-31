@@ -191,3 +191,33 @@ export const ARCHIVE_FIELD_GROUPS = [
   {name: 'media', title: 'Media'},
   {name: 'seo', title: 'SEO'},
 ]
+
+/** Artistic mediums, used for filtering artworks. */
+export const ARTWORK_MEDIUMS = [
+  {title: 'Painting', value: 'painting'},
+  {title: 'Drawing', value: 'drawing'},
+  {title: 'Digital', value: 'digital'},
+  {title: 'Installation', value: 'installation'},
+  {title: 'Sculpture', value: 'sculpture'},
+  {title: 'Photography', value: 'photography'},
+  {title: 'Mixed Media', value: 'mixedMedia'},
+  {title: 'Other', value: 'other'},
+] as const
+
+/** Whether an artwork can be acquired. */
+export const AVAILABILITY_OPTIONS = [
+  {title: 'Available', value: 'available'},
+  {title: 'Sold', value: 'sold'},
+  {title: 'Not for Sale', value: 'notForSale'},
+  {title: 'Private Collection', value: 'privateCollection'},
+] as const
+
+/** Field groups for the Artwork document. */
+export const ARTWORK_FIELD_GROUPS = [
+  {name: 'basics', title: 'Basics', default: true},
+  {name: 'media', title: 'Media'},
+  {name: 'about', title: 'About'},
+  {name: 'specs', title: 'Size & Availability'},
+  {name: 'connections', title: 'Connections'},
+  {name: 'seo', title: 'SEO'},
+]

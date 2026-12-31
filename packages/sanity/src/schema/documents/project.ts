@@ -110,11 +110,12 @@ export const project = defineType({
         'Select one or more categories that describe the type of work, activity, or presentation represented by this project. Use the shared Category list to keep classifications consistent across the website.',
     }),
 
+    /** Tags describing the artwork's themes and subject matter. */
     tagReferenceField({
-      title: 'Project Tags',
+      title: 'Artwork Tags',
       group: 'details',
       description:
-        'Select tags that describe this project, its themes, subject matter, and cultural relevance. Use existing tags whenever possible and avoid selecting tags that are not meaningfully relevant.',
+        'Select tags that describe this artwork, its themes, subject matter, style, and cultural relevance. Use existing tags whenever possible and avoid selecting tags that are not meaningfully relevant.',
     }),
 
     statusField({
