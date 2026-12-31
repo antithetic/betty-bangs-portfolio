@@ -123,6 +123,14 @@ export const profile = defineType({
       description: 'Optional. Upload a PDF that visitors can download.',
       options: {accept: '.pdf'},
     }),
+
+    /** Search and social sharing overrides. */
+    defineField({
+      name: 'seo',
+      title: 'SEO',
+      type: 'seo',
+      group: 'seo',
+    }),
   ],
 
   preview: {

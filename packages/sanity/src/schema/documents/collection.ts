@@ -98,6 +98,14 @@ export const collection = defineType({
       description:
         'Optional. Add links related to this collection as a whole, such as exhibition pages, press coverage, publications, or client websites. Links about a single project belong on that project.',
     }),
+
+    /** Search and social sharing overrides. */
+    defineField({
+      name: 'seo',
+      title: 'SEO',
+      type: 'seo',
+      group: 'seo',
+    }),
   ],
 
   preview: {

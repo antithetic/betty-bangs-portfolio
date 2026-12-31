@@ -1,3 +1,5 @@
 import {affiliationEntry} from './affiliationEntry'
 import {collaboratorEntry} from './collaboratorEntry'
-export const objectsSchema = [affiliationEntry, collaboratorEntry]
+import {seo} from './seo'
+
+export const objectsSchema = [affiliationEntry, collaboratorEntry, seo]

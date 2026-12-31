@@ -182,6 +182,14 @@ export const project = defineType({
         'Explore this project online through its social media links, websites, articles, and other relevant digital platforms.',
       group: 'details',
     }),
+
+    /** Search and social sharing overrides. */
+    defineField({
+      name: 'seo',
+      title: 'SEO',
+      type: 'seo',
+      group: 'seo',
+    }),
   ],
 
   preview: {

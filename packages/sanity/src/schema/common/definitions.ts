@@ -82,6 +82,7 @@ export const PROJECT_FIELD_GROUPS = [
   {name: 'editorial', title: 'Editorial'},
   {name: 'people', title: 'People & Partners'},
   {name: 'media', title: 'Media & Documentation'},
+  {name: 'seo', title: 'SEO'},
   {name: 'publishing', title: 'Publishing'},
 ]
 
@@ -104,6 +105,7 @@ export const VENUE_FIELD_GROUPS = [
   {name: 'location', title: 'Location & Address'},
   {name: 'editorial', title: 'About the Venue'},
   {name: 'media', title: 'Media'},
+  {name: 'seo', title: 'SEO'},
 ]
 
 /**
@@ -123,6 +125,7 @@ export const COLLECTION_FIELD_GROUPS = [
   {name: 'details', title: 'Collection Details', default: true},
   {name: 'projects', title: 'Projects'},
   {name: 'media', title: 'Media'},
+  {name: 'seo', title: 'SEO'},
   {name: 'publishing', title: 'Publishing'},
 ]
 
@@ -133,6 +136,7 @@ export const PROFILE_FIELD_GROUPS = [
   {name: 'basics', title: 'Basics', default: true},
   {name: 'about', title: 'About'},
   {name: 'contact', title: 'Contact'},
+  {name: 'seo', title: 'SEO'},
 ]
 /** Document types that may only have one document. */
 export const SINGLETON_TYPES = ['profile', 'siteSettings']
