@@ -3,6 +3,7 @@ import {defineField, defineType} from 'sanity'
 
 import {PROFILE_FIELD_GROUPS} from '../common/definitions'
 import {rolesField} from '../common/rolesField'
+import {seoField} from '../common/seoField'
 import {socialLinksField} from '../common/socialLinksField'
 
 /**
@@ -125,12 +126,7 @@ export const profile = defineType({
     }),
 
     /** Search and social sharing overrides. */
-    defineField({
-      name: 'seo',
-      title: 'SEO',
-      type: 'seo',
-      group: 'seo',
-    }),
+    seoField(),
   ],
 
   preview: {

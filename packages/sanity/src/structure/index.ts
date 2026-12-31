@@ -1,8 +1,9 @@
+import {CalendarIcon} from '@sanity/icons/Calendar'
 import {CogIcon} from '@sanity/icons/Cog'
+import {HomeIcon} from '@sanity/icons/Home'
 import {TagsIcon} from '@sanity/icons/Tags'
 import {UserIcon} from '@sanity/icons/User'
 import {UsersIcon} from '@sanity/icons/Users'
-import {HomeIcon} from '@sanity/icons/Home'
 import type {StructureResolver} from 'sanity/structure'
 
 /**
@@ -29,6 +30,20 @@ export const structure: StructureResolver = (S) =>
 
       S.documentTypeListItem('project').title('Projects'),
       S.documentTypeListItem('collection').title('Collections'),
+
+      S.listItem()
+        .id('musicAndEvents')
+        .title('Music & Events')
+        .icon(CalendarIcon)
+        .child(
+          S.list()
+            .title('Music & Events')
+            .items([
+              S.documentTypeListItem('event').title('Events'),
+              S.documentTypeListItem('recording').title('Audio & Video'),
+            ]),
+        ),
+
       S.documentTypeListItem('press').title('Press'),
 
       S.divider(),

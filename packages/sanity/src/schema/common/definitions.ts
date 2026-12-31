@@ -166,3 +166,28 @@ export const PRESS_TYPES = [
   {title: 'Podcast / Video', value: 'media'},
   {title: 'Other', value: 'other'},
 ] as const
+
+/** Kinds of events. */
+export const EVENT_TYPES = [
+  {title: 'DJ Set', value: 'djSet'},
+  {title: 'Performance', value: 'performance'},
+  {title: 'Rally / Action', value: 'rally'},
+  {title: 'Benefit', value: 'benefit'},
+  {title: 'Talk / Workshop', value: 'talk'},
+  {title: 'Other', value: 'other'},
+] as const
+
+/** Kinds of recordings. */
+export const RECORDING_TYPES = [
+  {title: 'DJ Mix', value: 'djMix'},
+  {title: 'Live Audio', value: 'liveAudio'},
+  {title: 'Live Video', value: 'liveVideo'},
+  {title: 'Other', value: 'other'},
+] as const
+
+/** Field groups shared by the Event and Recording documents. */
+export const ARCHIVE_FIELD_GROUPS = [
+  {name: 'details', title: 'Details', default: true},
+  {name: 'media', title: 'Media'},
+  {name: 'seo', title: 'SEO'},
+]

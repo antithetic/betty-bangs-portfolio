@@ -2,6 +2,7 @@ import {HomeIcon} from '@sanity/icons/Home'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
 import {HOME_PAGE_FIELD_GROUPS} from '../common/definitions'
+import {seoField} from '../common/seoField'
 
 /**
  * Content for the website's home page.
@@ -97,12 +98,7 @@ export const homePage = defineType({
     }),
 
     /** Search and social sharing overrides. */
-    defineField({
-      name: 'seo',
-      title: 'SEO',
-      type: 'seo',
-      group: 'seo',
-    }),
+    seoField(),
   ],
 
   preview: {

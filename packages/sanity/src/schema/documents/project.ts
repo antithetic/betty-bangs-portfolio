@@ -11,6 +11,7 @@ import {dateFields} from '../common/dateFields'
 import {PROJECT_FIELD_GROUPS, STATUS_OPTIONS} from '../common/definitions'
 import {imageGalleryField} from '../common/imageGalleryField'
 import {rolesField} from '../common/rolesField'
+import {seoField} from '../common/seoField'
 import {socialLinksField} from '../common/socialLinksField'
 import {statusField} from '../common/statusField'
 import {tagReferenceField} from '../common/tagReferenceField'
@@ -184,12 +185,7 @@ export const project = defineType({
     }),
 
     /** Search and social sharing overrides. */
-    defineField({
-      name: 'seo',
-      title: 'SEO',
-      type: 'seo',
-      group: 'seo',
-    }),
+    seoField(),
   ],
 
   preview: {

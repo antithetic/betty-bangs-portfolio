@@ -2,6 +2,7 @@ import {TiersIcon} from '@sanity/icons/Tiers'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
 import {COLLECTION_FIELD_GROUPS, COLLECTION_TYPES} from '../common/definitions'
+import {seoField} from '../common/seoField'
 import {socialLinksField} from '../common/socialLinksField'
 
 /**
@@ -100,12 +101,7 @@ export const collection = defineType({
     }),
 
     /** Search and social sharing overrides. */
-    defineField({
-      name: 'seo',
-      title: 'SEO',
-      type: 'seo',
-      group: 'seo',
-    }),
+    seoField(),
   ],
 
   preview: {
