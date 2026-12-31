@@ -60,7 +60,7 @@ export const collection = defineType({
       rows: 3,
       group: ['details', 'projects'],
       description:
-        'Optional. One to three sentences telling visitors what they’ll find in this collection.',
+        'One to three sentences telling visitors what they’ll find in this collection.',
     }),
 
     /** Whether the collection is shown on the website. */
@@ -83,16 +83,21 @@ export const collection = defineType({
 
     /** Projects and artworks, in display order. */
     defineField({
-      name: 'projects',
-      title: 'Items',
+      name: 'selectedContent',
+      title: 'Selected Content',
       type: 'array',
       group: 'projects',
       description:
-        'Add projects or artworks, then drag to set their display order.',
+        'Here is your chance to curate this collection. Add projects or artworks, music or events, then drag to set their display order. Tip: refer to the description to refresh your inspiraton.',
       of: [
         defineArrayMember({
           type: 'reference',
-          to: [{type: 'project'}, {type: 'artwork'}],
+          to: [
+            {type: 'project'},
+            {type: 'artwork'},
+            {type: 'recording'},
+            {type: 'event'},
+          ],
         }),
       ],
       validation: (Rule) => Rule.unique(),
@@ -114,7 +119,7 @@ export const collection = defineType({
     select: {
       title: 'title',
       collectionType: 'collectionType',
-      projects: 'projects',
+      projects: 'selectedContent',
       media: 'coverImage',
       isPublic: 'isPublic',
     },

@@ -123,7 +123,7 @@ export const COLLECTION_TYPES = [
  */
 export const COLLECTION_FIELD_GROUPS = [
   {name: 'details', title: 'Collection Details', default: true},
-  {name: 'projects', title: 'Projects'},
+  {name: 'projects', title: 'Selected Content'},
   {name: 'media', title: 'Media'},
   {name: 'seo', title: 'SEO'},
   {name: 'publishing', title: 'Publishing'},
