@@ -138,8 +138,9 @@ export const PROFILE_FIELD_GROUPS = [
   {name: 'contact', title: 'Contact'},
   {name: 'seo', title: 'SEO'},
 ]
+
 /** Document types that may only have one document. */
-export const SINGLETON_TYPES = ['profile', 'siteSettings']
+export const SINGLETON_TYPES = ['homePage', 'profile', 'siteSettings']
 
 /**
  * Field groups used to organize the Site Settings document in Sanity Studio.
@@ -148,3 +149,20 @@ export const SITE_SETTINGS_FIELD_GROUPS = [
   {name: 'general', title: 'General', default: true},
   {name: 'sharing', title: 'Search & Sharing'},
 ]
+
+/** Field groups for the Home Page document. */
+export const HOME_PAGE_FIELD_GROUPS = [
+  {name: 'hero', title: 'Hero', default: true},
+  {name: 'featured', title: 'Featured Content'},
+  {name: 'seo', title: 'SEO'},
+]
+
+/** Kinds of press coverage. */
+export const PRESS_TYPES = [
+  {title: 'Article', value: 'article'},
+  {title: 'Interview', value: 'interview'},
+  {title: 'Feature', value: 'feature'},
+  {title: 'Review', value: 'review'},
+  {title: 'Podcast / Video', value: 'media'},
+  {title: 'Other', value: 'other'},
+] as const

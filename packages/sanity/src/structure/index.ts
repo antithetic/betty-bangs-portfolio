@@ -2,6 +2,7 @@ import {CogIcon} from '@sanity/icons/Cog'
 import {TagsIcon} from '@sanity/icons/Tags'
 import {UserIcon} from '@sanity/icons/User'
 import {UsersIcon} from '@sanity/icons/Users'
+import {HomeIcon} from '@sanity/icons/Home'
 import type {StructureResolver} from 'sanity/structure'
 
 /**
@@ -14,6 +15,11 @@ export const structure: StructureResolver = (S) =>
     .title('Content')
     .items([
       S.listItem()
+        .id('homePage')
+        .title('Home Page')
+        .icon(HomeIcon)
+        .child(S.document().schemaType('homePage').documentId('homePage')),
+      S.listItem()
         .id('profile')
         .title('Artist Profile')
         .icon(UserIcon)
@@ -23,6 +29,7 @@ export const structure: StructureResolver = (S) =>
 
       S.documentTypeListItem('project').title('Projects'),
       S.documentTypeListItem('collection').title('Collections'),
+      S.documentTypeListItem('press').title('Press'),
 
       S.divider(),
 
