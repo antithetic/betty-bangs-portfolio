@@ -4,6 +4,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 import {COLLECTION_FIELD_GROUPS, COLLECTION_TYPES} from '../common/definitions'
 import {seoField} from '../common/seoField'
 import {socialLinksField} from '../common/socialLinksField'
+import {visibilityField} from '../common/visibilityField'
 
 /**
  * A curated grouping of projects, organized by medium,
@@ -62,14 +63,12 @@ export const collection = defineType({
         'Optional. One to three sentences telling visitors what they’ll find in this collection.',
     }),
 
-    defineField({
-      name: 'isActive',
-      title: 'Active',
-      type: 'boolean',
-      group: ['details', 'publishing'],
-      initialValue: true,
+    /** Whether the collection is shown on the website. */
+    visibilityField({
+      title: 'Show on Website',
       description:
-        'Turn on to show this collection on the website. Turn off to hide it. The projects inside it are not deleted or changed.',
+        'Turn on to show this collection on the website. Turn off to hide it. The items inside it are not deleted or changed.',
+      group: 'details',
     }),
 
     defineField({
@@ -117,15 +116,15 @@ export const collection = defineType({
       collectionType: 'collectionType',
       projects: 'projects',
       media: 'coverImage',
-      isActive: 'isActive',
+      isPublic: 'isPublic',
     },
-    prepare({title, collectionType, projects, media, isActive}) {
+    prepare({title, collectionType, projects, media, isPublic}) {
       const typeTitle = COLLECTION_TYPES.find(
         (option) => option.value === collectionType,
       )?.title
       const count = Object.keys(projects || {}).length
       const countText = `${count} ${count === 1 ? 'Item' : 'Items'}`
-      const status = isActive === false ? '○' : '●'
+      const status = isPublic ? '●' : '○'
 
       return {
         title: `${status} ${title || 'Untitled collection'}`,

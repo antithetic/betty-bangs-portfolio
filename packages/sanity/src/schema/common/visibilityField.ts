@@ -1,66 +1,38 @@
 import {defineField} from 'sanity'
 
-/**
- * Configuration options for the reusable public visibility field.
- */
+/** Options for {@link visibilityField}. */
 interface IsPublicFieldOptions {
-  /**
-   * Schema field name.
-   *
-   * @default 'isPublic'
-   */
+  /** Schema field name. @default 'isPublic' */
   name?: string
-
-  /**
-   * Label displayed to editors in Sanity Studio.
-   *
-   * @default 'Publicly Visible'
-   */
+  /** Label shown to editors. @default 'Publicly Visible' */
   title?: string
-
-  /**
-   * Editor-facing guidance explaining the purpose of this field.
-   *
-   * @default Public visibility guidance.
-   */
+  /** Guidance shown to editors. */
   description?: string
-
-  /**
-   * Initial value assigned to new documents.
-   *
-   * @default false
-   */
+  /** Value for new documents. @default false */
   initialValue?: boolean
-
+  /** Field group (tab). */
   group?: string
+  /** Fieldset, for side-by-side layouts. */
+  fieldset?: string
 }
 
 /**
  * Creates a reusable boolean field controlling whether content
  * should appear on the public-facing website.
  *
- * This field is independent of Sanity's native publishing workflow.
- * Frontend queries must explicitly filter by this field.
+ * Independent of Sanity's publishing workflow: website queries
+ * must filter on this field.
  *
- * @example
- * isPublicField()
- *
- * @example
- * isPublicField({
- *   title: 'Show Artwork',
- *   description: 'Display this artwork in the public gallery.',
- *   initialValue: false,
- * })
- *
- * @param options - Optional configuration for the field.
+ * @param options - Optional field configuration.
  * @returns A Sanity boolean field definition.
  */
 export const visibilityField = ({
   name = 'isPublic',
   title = 'Publicly Visible',
-  description = 'When enabled, this content can appear on the public-facing website.',
+  description = 'Turn on to show this on the website. Turn off to hide it without deleting it. Changes take effect after publishing.',
   initialValue = false,
   group,
+  fieldset,
 }: IsPublicFieldOptions = {}) =>
   defineField({
     name,
@@ -68,5 +40,6 @@ export const visibilityField = ({
     type: 'boolean',
     description,
     group,
+    fieldset,
     initialValue,
   })

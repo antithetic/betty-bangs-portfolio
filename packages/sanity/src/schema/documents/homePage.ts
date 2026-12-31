@@ -56,31 +56,55 @@ export const homePage = defineType({
         }),
       ],
     }),
+    /** Hand-picked public artworks, in display order. */
+    defineField({
+      name: 'featuredArtworks',
+      title: 'Featured Artworks',
+      type: 'array',
+      group: 'featured',
+      description:
+        'Choose up to 6 artworks and drag to set their order. Only artworks shown on the website can be selected.',
+      of: [
+        defineArrayMember({
+          type: 'reference',
+          to: [{type: 'artwork'}],
+          options: {filter: 'isPublic == true'},
+        }),
+      ],
+      validation: (Rule) => Rule.unique().max(6),
+    }),
 
-    /** Hand-picked projects, in display order. */
+    /** Hand-picked public projects, in display order. */
     defineField({
       name: 'featuredProjects',
       title: 'Featured Projects',
       type: 'array',
       group: 'featured',
-      description: 'Choose up to 6 projects. Drag to set their order.',
-      of: [defineArrayMember({type: 'reference', to: [{type: 'project'}]})],
+      description:
+        'Choose up to 6 projects and drag to set their order. Only projects shown on the website can be selected.',
+      of: [
+        defineArrayMember({
+          type: 'reference',
+          to: [{type: 'project'}],
+          options: {filter: 'isPublic == true'},
+        }),
+      ],
       validation: (Rule) => Rule.unique().max(6),
     }),
 
-    /** Hand-picked active collections, in display order. */
+    /** Hand-picked public collections, in display order. */
     defineField({
       name: 'featuredCollections',
       title: 'Featured Collections',
       type: 'array',
       group: 'featured',
       description:
-        'Choose up to 3 active collections. Drag to set their order.',
+        'Choose up to 3 collections and drag to set their order. Only collections shown on the website can be selected.',
       of: [
         defineArrayMember({
           type: 'reference',
           to: [{type: 'collection'}],
-          options: {filter: 'isActive != false'},
+          options: {filter: 'isPublic == true'},
         }),
       ],
       validation: (Rule) => Rule.unique().max(3),

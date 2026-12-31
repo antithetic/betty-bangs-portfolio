@@ -14,16 +14,7 @@ import {
 import {imageGalleryField} from '../common/imageGalleryField'
 import {seoField} from '../common/seoField'
 import {tagReferenceField} from '../common/tagReferenceField'
-
-/** Alternative text field shared by the artwork images. */
-const altField = defineField({
-  name: 'alt',
-  title: 'Alternative Text',
-  type: 'string',
-  description: 'Briefly describe the image for people using screen readers.',
-  validation: (Rule) =>
-    Rule.required().warning('Add alternative text for accessibility.'),
-})
+import {visibilityField} from '../common/visibilityField'
 
 /** An individual artwork or one-off piece. */
 export const artwork = defineType({
@@ -61,6 +52,7 @@ export const artwork = defineType({
       description:
         'Upload the best full view of the artwork. It appears in listings and link previews.',
       group: 'media',
+      required: true,
     }),
 
     /** Additional views of the artwork. */
@@ -181,15 +173,12 @@ export const artwork = defineType({
       group: 'connections',
     }),
 
-    /** Whether the artwork is live on the website. */
-    defineField({
-      name: 'isActive',
-      title: 'Live on Site',
-      type: 'boolean',
-      group: 'basics',
-      initialValue: false,
+    /** Whether the artwork is shown on the website. */
+    visibilityField({
+      title: 'Show on Website',
       description:
         'Turn on to show this artwork on the website. Turn off to hide it without deleting it. Changes take effect after publishing.',
+      group: 'basics',
     }),
 
     /** Whether the artwork is highlighted in featured sections. */
@@ -222,7 +211,7 @@ export const artwork = defineType({
       medium1: 'mediums.1',
       availability: 'availability',
       isFeatured: 'isFeatured',
-      media: 'image',
+      media: 'coverImage',
     },
     prepare({title, year, medium0, medium1, availability, isFeatured, media}) {
       const mediums = [medium0, medium1]
